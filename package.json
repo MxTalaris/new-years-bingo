@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "stamp": "node tests/stamp.js",
+    "prestart": "npm run -s stamp",
+    "pretest": "npm run -s stamp",
     "start": "node tests/serve.js",
     "test": "node --test"
   }

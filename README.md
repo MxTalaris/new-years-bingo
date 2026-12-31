@@ -40,6 +40,8 @@ Needs Node 22 or newer, and nothing to install.
     npm start   # http://localhost:8080
     npm test
 
+Both commands also write a new version number into `index.html` when the code changed (`npm run stamp` does only that). Commit it with your change: it keeps phones from mixing cached files from two versions.
+
 To play several players on one computer, open `http://localhost:8080`, `http://ana.localhost:8080`, `http://bia.localhost:8080`… Each address has its own storage, like a separate phone.
 
 | File | What it does |

@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="vendor/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css?v=a830204c67">
+  <link rel="stylesheet" href="themes.css?v=a830204c67">
   <script>
     // Before anything is painted, so the page never flashes in the wrong theme.
     (function (root, saved) {
@@ -21,9 +21,26 @@
       if (saved.getItem('nyb.lang') === 'en') root.lang = 'en';
     })(document.documentElement, localStorage);
   </script>
+  <script type="importmap">
+  { "imports": {
+    "./js/app.js": "./js/app.js?v=a830204c67",
+    "./js/background.js": "./js/background.js?v=a830204c67",
+    "./js/board.js": "./js/board.js?v=a830204c67",
+    "./js/cards.js": "./js/cards.js?v=a830204c67",
+    "./js/ceremony.js": "./js/ceremony.js?v=a830204c67",
+    "./js/dom.js": "./js/dom.js?v=a830204c67",
+    "./js/game.js": "./js/game.js?v=a830204c67",
+    "./js/ideas.js": "./js/ideas.js?v=a830204c67",
+    "./js/net.js": "./js/net.js?v=a830204c67",
+    "./js/prefs.js": "./js/prefs.js?v=a830204c67",
+    "./js/reveal.js": "./js/reveal.js?v=a830204c67",
+    "./js/room.js": "./js/room.js?v=a830204c67",
+    "./js/texts.js": "./js/texts.js?v=a830204c67"
+  } }
+  </script>
   <script src="vendor/peerjs.min.js" defer></script>
   <script src="vendor/qrcode.js" defer></script>
-  <script src="js/app.js" type="module"></script>
+  <script src="js/app.js?v=a830204c67" type="module"></script>
 </head>
 <body>
   <div id="banner" role="status" hidden></div>

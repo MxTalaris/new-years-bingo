@@ -58,10 +58,10 @@ input::placeholder, textarea::placeholder { color: var(--field-hint); opacity: 1
 .hero { display: grid; gap: .875rem; width: 100%; }
 .home h1 { font-size: calc(clamp(2.7rem, 14vw, 4rem) * var(--display-size)); line-height: 1.02; }
 .home .hat { margin: 2.25rem 0 .5rem; }
-.home .mini-card { transition: transform .3s; }
-.peek-0 { transform: translate(-46px, -30px) rotate(-16deg); }
-.peek-1 { transform: translate(1px, -52px) rotate(2deg); }
-.peek-2 { transform: translate(47px, -26px) rotate(17deg); }
+.peeking .mini-card { left: -1.2rem; width: 2.4rem; height: 3.9rem; padding: .3rem 0; font-size: .8125rem; }
+.peek-0 { transform: translate(-34px, -19px) rotate(-11deg); }
+.peek-1 { transform: translate(0, -31px) rotate(2deg); }
+.peek-2 { transform: translate(34px, -17px) rotate(11deg); }
 
 /* Theme and language */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-bottom: -.5rem; }
