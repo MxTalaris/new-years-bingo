@@ -24,7 +24,7 @@ export const IDEAS = [
   { pt: 'Experimente um esporte que nunca praticou', en: 'Try a sport you have never played' },
   { pt: 'Conserte algo em vez de trocar', en: 'Repair something instead of replacing it' },
   { pt: 'Veja as estrelas longe das luzes da cidade', en: 'Go stargazing away from city lights' },
-  { pt: 'Passe a noite em uma cidade onde nunca esteve', en: 'Stay for the night on a city you have never been before' },
+  { pt: 'Passe a noite em uma cidade onde nunca esteve', en: 'Stay the night in a city you have never been to' },
   { pt: 'Aprenda um truque com cartas', en: 'Learn a card trick' },
   { pt: 'Faça uma aula de dança', en: 'Take a dance class' },
   { pt: 'Monte uma playlist temática com ao menos 10 músicas', en: 'Make a themed playlist of at least 10 songs' },
@@ -36,8 +36,8 @@ export const IDEAS = [
   { pt: 'Ouça um álbum do começo ao fim, sem fazer mais nada', en: 'Listen to a full album, start to finish, doing nothing else' },
   { pt: 'Anote uma coisa boa por dia durante um mês', en: 'Write down one good thing every day for a month' },
   { pt: 'Prove uma comida de que acha que não gosta', en: 'Try a food you think you dislike' },
-  { pt: 'Aprender a tocar uma música em algum instrumento', en: 'Learn to play one song on an instrument' },
-  { pt: 'Assista algo no teatro', en: 'Go watch something at a theather' },
+  { pt: 'Aprenda a tocar uma música em algum instrumento', en: 'Learn to play one song on an instrument' },
+  { pt: 'Assista a algo no teatro', en: 'Go watch something at a theater' },
   { pt: 'Faça um presente à mão', en: 'Make a gift by hand' },
   { pt: 'Medite por 7 dias', en: 'Try meditation for 7 days' },
   { pt: 'Tome um banho de chuva proposital', en: 'Get soaked wet by the rain on purpose' },
@@ -50,5 +50,5 @@ export const IDEAS = [
   { pt: 'Vá à biblioteca, pegue um livro ao acaso e leia', en: 'Go to a library, borrow and read a random book' },
   { pt: 'Faça uma viagem de carro com amigos', en: 'Take a road trip with friends' },
   { pt: 'Coloque 10 boas lembranças novas em um pote', en: 'Put 10 new good memories in a jar' },
-  { pt: 'Deixe uma avaliação gentil para um 3 pequenos negócios', en: 'Leave 3 kind reviews for small businesses' }
+  { pt: 'Deixe uma avaliação gentil para 3 pequenos negócios', en: 'Leave 3 kind reviews for small businesses' }
 ];
