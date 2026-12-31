@@ -1,3 +1,5 @@
+import { t } from './prefs.js';
+
 // Small DOM helpers. Text always goes in as text nodes, never as HTML: names and activities come from other phones.
 
 export function h(tag, props = {}, ...children) {
@@ -12,8 +14,6 @@ export function h(tag, props = {}, ...children) {
   el.append(...children.flat(3).filter((c) => c !== null && c !== undefined && c !== false));
   return el;
 }
-
-export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Shows a dialog; resolves with the pressed action's value, or null when dismissed. */
 export function ask({ title, body, actions }) {
@@ -59,8 +59,8 @@ export async function share(title, url) {
       if (err.name === 'AbortError') return false;
     }
   }
-  if (await copy(url)) { toast('Link copied. Paste it in a chat.'); return true; }
-  await ask({ title: 'Copy this link', body: h('textarea', { value: url, readOnly: true, rows: 4, 'aria-label': 'Link', onfocus: (e) => e.target.select() }), actions: [['Done', null]] });
+  if (await copy(url)) { toast(t('linkCopied')); return true; }
+  await ask({ title: t('copyThis'), body: h('textarea', { value: url, readOnly: true, rows: 4, 'aria-label': t('link'), onfocus: (e) => e.target.select() }), actions: [[t('doneButton'), null]] });
   return true;
 }
 
@@ -80,7 +80,7 @@ export function confetti(count = 70) {
   const layer = h('div', { className: 'confetti', 'aria-hidden': 'true' });
   document.body.append(layer);
   for (let i = 0; i < count; i++) {
-    const bit = h('i', { style: `left:${Math.random() * 100}%;background:var(--paper-${i % 6})` });
+    const bit = h('i', { style: `left:${Math.random() * 100}%;background:var(--bit-${i % 6})` });
     layer.append(bit);
     bit.animate([
       { transform: 'translateY(-10vh) rotate(0)' },

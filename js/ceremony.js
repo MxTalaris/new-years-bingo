@@ -1,18 +1,22 @@
 // The ceremony screen: the hat and the drawn card on top, this player's scorecard below.
-import { h, animate, calm, confetti, plural } from './dom.js';
+import { h, animate, calm, confetti } from './dom.js';
 import { board, bigCard, hat, paper } from './board.js';
 import { toGrid } from './game.js';
+import { t, cardText, getTheme } from './prefs.js';
+import { hiddenCard, reveal, fillFrames } from './reveal.js';
 
 const wait = (ms) => new Promise((r) => { setTimeout(r, calm() || document.hidden ? 0 : ms); });
 
 function nextLabel(view) {
-  if (!view.current) return 'Pick a random activity';
-  if (view.left > 0) return 'Place it and pick the next one';
-  return view.placeholders > 0 ? 'Now fill in the empty spaces' : 'Place the last one';
+  if (!view.current) return t('pick');
+  if (view.left > 0) return t('placeNext');
+  return t(view.placeholders > 0 ? 'fillSpaces' : 'placeLast');
 }
 
 export class Ceremony {
-  constructor({ isHost, onAdvance, onFinish }) {
+  constructor({ isHost, onAdvance, onFinish, prefsButton, quiet }) {
+    this.prefsButton = prefsButton;
+    this.quiet = quiet; // rebuilt after a language change: skip the opening
     this.isHost = isHost;
     this.onAdvance = onAdvance;
     this.onFinish = onFinish;
@@ -39,7 +43,7 @@ export class Ceremony {
     this.view = view;
     const drew = prev && view.drawnCount === prev.drawnCount + 1;
     const finished = prev && prev.phase === 'ceremony' && view.phase === 'done';
-    const opening = !prev && view.phase === 'ceremony' && view.drawnCount === 0;
+    const opening = !prev && !this.quiet && view.phase === 'ceremony' && view.drawnCount === 0;
 
     if (opening) {
       this.renderBar(view, true);
@@ -52,7 +56,7 @@ export class Ceremony {
     }
     this.render(view);
     if (finished) confetti();
-    if (drew || (!prev && view.current)) this.live.textContent = `${view.current.text}. ${view.current.by}`;
+    if (drew || (!prev && view.current)) this.live.textContent = `${cardText(view.current)}. ${view.current.by}`;
   }
 
   /** The resting state. Always drawn after animations, so a skipped animation can never leave things out of place. */
@@ -60,13 +64,14 @@ export class Ceremony {
     this.renderBoard(view.board, view);
     if (view.phase === 'done') {
       this.stage.replaceChildren(h('div', { className: 'stage-text' },
-        h('h1', {}, `Hello, ${view.year}!`),
-        h('p', {}, 'Your scorecard is complete and saved on this phone.')));
+        h('h1', {}, t('hello', view.year)),
+        view.title && h('p', { className: 'bingo-title' }, view.title),
+        h('p', {}, t('cardSaved'))));
     } else if (view.current) {
       this.stage.replaceChildren();
       this.showCard(view.current);
     } else {
-      this.stage.replaceChildren(hat(), h('p', { className: 'stage-note' }, `${plural(view.total, 'activity', 'activities')} in the hat`));
+      this.stage.replaceChildren(hat(), h('p', { className: 'stage-note' }, t('inHat', view.total)));
     }
   }
 
@@ -83,16 +88,16 @@ export class Ceremony {
 
   renderBar(view, busy = false) {
     const items = [];
+    const note = (text) => h('div', { className: 'note-row' }, h('p', { className: 'note' }, text), this.prefsButton);
+    const { host } = view;
     if (view.phase === 'done') {
       const missing = view.players.filter((p) => !p.saved);
-      if (this.isHost && missing.length) {
-        items.push(h('p', { className: 'note' }, `Keep this open. Still waiting for ${missing.map((p) => p.name).join(', ')} to receive their scorecard.`));
-      }
-      items.push(h('button', { className: 'btn primary', disabled: busy, onclick: () => this.onFinish(missing) }, 'Open my scorecard'));
+      items.push(note(this.isHost && missing.length ? t('keepOpen', missing.map((p) => p.name).join(', ')) : ''));
+      items.push(h('button', { className: 'btn primary', disabled: busy, onclick: () => this.onFinish(missing) }, t('openCard')));
     } else {
-      items.push(h('p', { className: 'note' }, view.current ? `${view.left} left in the hat` : 'Everyone together now'));
+      items.push(note(view.current ? t('leftInHat', view.left) : t('together')));
       if (this.isHost) items.push(h('button', { className: 'btn primary', disabled: busy, onclick: () => { this.renderBar(view, true); this.onAdvance(); } }, nextLabel(view)));
-      else items.push(h('p', { className: 'note strong' }, `${view.host} draws the cards`));
+      else items.push(h('p', { className: 'note strong' }, t('hostDraws', host)));
     }
     this.bar.replaceChildren(...items);
   }
@@ -103,14 +108,14 @@ export class Ceremony {
     this.renderBoard(view.board, view);
     this.boardBox.style.visibility = this.bar.style.visibility = 'hidden';
     const theHat = hat();
-    this.stage.replaceChildren(theHat, h('p', { className: 'stage-note' }, 'Everything goes into the hat'));
+    this.stage.replaceChildren(theHat, h('p', { className: 'stage-note' }, t('intoHat')));
     theHat.classList.add('center');
     const slot = theHat.querySelector('.hat-cards');
     const names = view.players.flatMap((p) => Array(p.quota).fill(p)).slice(0, view.total);
     const width = Math.min(innerWidth, 560);
     const drop = innerHeight * 0.6;
     await Promise.all(names.map((player, i) => {
-      const card = h('div', { className: 'mini-card', style: paper(player.color) }, player.name);
+      const card = h('div', { className: `mini-card${getTheme() === 'elegant' ? ' card-back' : ''}`, style: paper(player.color) }, player.name);
       slot.append(card);
       const x = ((i % 6) / 5 - 0.5) * width * 0.8;
       const y = drop * (0.62 + Math.floor(i / 6) * 0.13);
@@ -143,21 +148,15 @@ export class Ceremony {
     this.stage.replaceChildren(theHat);
     await animate(theHat, [{ transform: 'translateX(-100vw) rotate(-25deg)' }, { transform: 'none' }], { duration: 500 });
     await this.shake(theHat);
-    const mini = h('div', { className: 'mini-card', style: paper(view.current.color) }, '?');
+    const mini = hiddenCard(view.current);
     theHat.querySelector('.hat-cards').append(mini);
     await animate(mini, [{ transform: 'translateY(50px) scale(.8)' }, { transform: 'translateY(-46px) rotate(-6deg)' }], { duration: 650, hold: true });
     await wait(250);
     const from = mini.getBoundingClientRect();
     mini.remove();
     const card = this.showCard(view.current);
-    const to = card.getBoundingClientRect();
-    const dx = from.left + from.width / 2 - to.left - to.width / 2;
-    const dy = from.top + from.height / 2 - to.top - to.height / 2;
     animate(theHat, [{ transform: 'none' }, { transform: 'translateX(100vw) rotate(25deg)' }], { duration: 600, hold: true });
-    await animate(card, [
-      { transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}) rotateY(180deg)` },
-      { transform: 'none' },
-    ], { duration: 700 });
+    await reveal(this.stage, card, from);
   }
 
   async placeCard(card, view) {
@@ -182,8 +181,6 @@ export class Ceremony {
   async fill(prev, view) {
     this.renderBoard(view.board, view);
     const fresh = view.board.flatMap((c, i) => (String(c.id).startsWith('x') ? [i] : []));
-    await Promise.all(fresh.map((i, n) => animate(this.cell(i), [
-      { transform: 'translateY(-60vh) rotate(40deg)', opacity: 0 }, { transform: 'none', opacity: 1 },
-    ], { duration: 600, delay: n * 110 })));
+    await Promise.all(fresh.map((i, n) => animate(this.cell(i), fillFrames(), { duration: 600, delay: n * 110 })));
   }
 }

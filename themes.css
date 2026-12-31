@@ -1,0 +1,123 @@
+/* One block per theme: colours first, then the few details only that theme has. */
+
+/* --- Prototype: the original look, a green card table ----------------------- */
+[data-theme=prototype] {
+  --scheme: dark;
+  --bg: #0d3b36; --panel: #165049; --sheet: #165049; --text: #fff6e3; --text-dim: #c5d6c9; --line: rgb(255 255 255 / .16);
+  --accent: #ffc93c; --accent-line: #ffc93c; --accent-hover: #ffd564; --accent-ink: #1c2b28; --code: #ffc93c; --focus: #ffc93c;
+  --hover: rgb(255 255 255 / .09); --off: #165049; --off-line: #165049; --error: #ffb8a3; --danger: #ff8c73; --veil: rgb(4 20 18 / .72);
+  --field: #fff6e3; --field-line: transparent; --field-ink: #1c2b28; --field-hint: #66736d; --field-scheme: light; --note: rgb(255 255 255 / .62);
+  --paper-0: #ffd2bb; --paper-1: #ffe58f; --paper-2: #cdeab0; --paper-3: #bfe3f2; --paper-4: #e2cdf6; --paper-5: #ffc4db; --paper-blank: #fff6e3;
+  --card-ink: #1c2b28; --board: #cdbd95; --empty: #e6dcc3; --bonus: #c2321b; --bonus-ink: #fff;
+  --stamp: #e0218a; --stamp-strength: .5; --stamp-ink: #a30f60; --win: #e0218a; --did: #b5126c; --did-line: #b5126c; --did-ink: #fff;
+  --alert: #c2321b; --alert-ink: #fff;
+  --bit-0: #ffd2bb; --bit-1: #ffe58f; --bit-2: #cdeab0; --bit-3: #bfe3f2; --bit-4: #e2cdf6; --bit-5: #ffc4db;
+  --hat-1: #e8452c; --hat-2: #e8452c; --hat-3: #e8452c; --hat-4: #e8452c; --hat-5: #e8452c; --hat-hole: #4a0f08;
+  --band-1: #ffc93c; --band-2: #ffc93c; --band-3: #ffc93c; --band-4: #ffc93c; --band-5: #ffc93c;
+  --rim-1: #ff6446; --rim-2: #ff6446; --rim-3: #ff6446; --rim-4: #ff6446; --rim-5: #ff6446;
+  --rimback-1: #b52f1b; --rimback-2: #b52f1b; --rimback-3: #b52f1b; --rimback-4: #b52f1b; --rimback-5: #b52f1b;
+  --display: 'Bowlby One', 'Arial Black', sans-serif; --display-weight: 400; --display-size: 1;
+  --swatch: #0d3b36; --swatch-line: transparent;
+}
+
+/* --- Revolution: white, with colours that slide over it like a soap bubble --- */
+[data-theme=revolution] {
+  --film: linear-gradient(105deg, #ffc9e6 0%, #fff3c9 14%, #c4f7e4 28%, #bfe2ff 42%, #ffffff 50%, #dcc8ff 60%, #ffc4dd 74%, #fff0c2 86%, #c2f5ea 100%);
+  --jewel: linear-gradient(100deg, #6a2bd9 0%, #c02690 26%, #b5470e 44%, #0b7f7a 64%, #1d5fd0 82%, #6a2bd9 100%);
+  --scheme: light;
+  --bg: #fbfbff; --panel: rgb(255 255 255 / .74); --sheet: #fdfdff; --text: #1d1833; --text-dim: #544e6e; --line: rgb(60 40 120 / .2);
+  --accent: var(--film); --accent-line: #fff; --accent-hover: var(--film); --accent-ink: #1d1833; --code: #6a2bd9; --focus: #6a2bd9;
+  --hover: rgb(255 255 255 / .8); --off: rgb(240 239 247 / .85); --off-line: #fff; --error: #a3123f; --danger: #a3123f; --veil: rgb(210 205 235 / .7);
+  --field: rgb(255 255 255 / .92); --field-line: #cfc6ec; --field-ink: #1d1833; --field-hint: #6b6586; --field-scheme: light; --note: rgb(255 255 255 / .7);
+  --paper-0: linear-gradient(130deg, #ffd3c4, #fff8f3 42%, #ffe9f4 60%, #ffc9d6);
+  --paper-1: linear-gradient(130deg, #ffeaa8, #fffdf2 42%, #fff3dc 60%, #ffd9ae);
+  --paper-2: linear-gradient(130deg, #bff2cf, #f7fff9 42%, #eafbe0 60%, #c4eeda);
+  --paper-3: linear-gradient(130deg, #b5e3ff, #f5fcff 42%, #e4f1ff 60%, #b9d3ff);
+  --paper-4: linear-gradient(130deg, #dcc6ff, #fbf8ff 42%, #f0e4ff 60%, #cdc3ff);
+  --paper-5: linear-gradient(130deg, #ffbfe2, #fff7fc 42%, #ffe6f6 60%, #f3bdf0);
+  --paper-blank: linear-gradient(130deg, #f1f1f8, #ffffff 40%, #ffffff 60%, #ecedf6);
+  --card-ink: #1d1833; --board: linear-gradient(120deg, #d9c8f7, #c3e3f7 30%, #f8d3e6 55%, #d4efe2 78%, #d3cbf8); --empty: rgb(255 255 255 / .62);
+  --bonus: var(--film); --bonus-ink: #1d1833;
+  --stamp: radial-gradient(circle at 32% 26%, #fff 0 7%, rgb(255 255 255 / .35) 16%, transparent 34%), conic-gradient(from 210deg, #ff9ad0, #ffd98a, #8ff0cd, #86c8ff, #c79bff, #ff9ad0);
+  --stamp-strength: .7; --stamp-ink: #6a2bd9; --win: #9a63ee; --did: var(--jewel); --did-line: #fff; --did-ink: #fff;
+  --alert: #4b2a94; --alert-ink: #fff;
+  --bit-0: linear-gradient(120deg, #ff9ad0, #fff, #ffc9a0); --bit-1: linear-gradient(120deg, #ffd98a, #fff, #ffb0c8); --bit-2: linear-gradient(120deg, #8ff0cd, #fff, #a8d8ff);
+  --bit-3: linear-gradient(120deg, #86c8ff, #fff, #d2b0ff); --bit-4: linear-gradient(120deg, #c79bff, #fff, #ffa9d8); --bit-5: linear-gradient(120deg, #cfd2e6, #fff, #cfd2e6);
+  --hat-1: #c9b6f5; --hat-2: #f9f4ff; --hat-3: #b9dcf8; --hat-4: #ffe4f2; --hat-5: #d3b1ea; --hat-hole: #6c5a9a;
+  --band-1: #ff9fd0; --band-2: #ffe3a1; --band-3: #a4f2d6; --band-4: #9fcfff; --band-5: #cfa5ff;
+  --rim-1: #e3d5ff; --rim-2: #ffffff; --rim-3: #ffd6ea; --rim-4: #ffffff; --rim-5: #c5e4ff;
+  --rimback-1: #b7a6e2; --rimback-2: #cfe6f7; --rimback-3: #d9bfe9; --rimback-4: #c6d4f5; --rimback-5: #b7a6e2;
+  --display: 'Unbounded', 'Arial Black', sans-serif; --display-weight: 700; --display-size: .74;
+  --swatch: linear-gradient(160deg, #fff 30%, #ffe0f0 45%, #fff 55%, #d5ecff 70%, #e6d8ff 85%, #fff); --swatch-line: #d8cff0;
+}
+[data-theme=revolution] h1, [data-theme=revolution] .code {
+  background: var(--jewel) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: slide 14s ease-in-out infinite alternate; padding-bottom: .08em;
+}
+[data-theme=revolution] :is(.btn.primary, .btn.ink):not(:disabled), [data-theme=revolution] .cell.bonus { background-size: 230% 100%; animation: slide 7s ease-in-out infinite alternate; }
+[data-theme=revolution] .btn.primary:not(:disabled) { border-color: #fff; box-shadow: 0 0 0 1px #c9bdf0, inset 0 1px 0 #fff, inset 0 -.6rem .9rem -.5rem rgb(130 90 210 / .28), 0 .5rem 1.25rem -.6rem rgb(110 70 200 / .55); }
+[data-theme=revolution] .btn.ink { box-shadow: inset 0 .5rem .8rem -.4rem rgb(255 255 255 / .55); }
+[data-theme=revolution] .btn:not(.primary, .ink) { background-color: rgb(255 255 255 / .6); }
+[data-theme=revolution] .panel { box-shadow: 0 0 0 1px #fff, 0 0 0 2px rgb(170 150 230 / .3); }
+[data-theme=revolution] :is(.players li, .write, .big-card, .mini-card) { box-shadow: 0 0 0 1px rgb(150 130 215 / .4), inset 0 0 0 1px #fff; }
+[data-theme=revolution] .big-card { box-shadow: 0 0 0 1px rgb(150 130 215 / .4), 0 1rem 2rem -1rem rgb(90 60 170 / .5); }
+[data-theme=revolution] .face .big-card { box-shadow: none; border-radius: 0; }
+[data-theme=revolution] .big-card, [data-theme=revolution] .reverse { border-radius: .25rem; }
+/* Creases left by the folds */
+[data-theme=revolution] :is(.big-card, .hat:not(.peeking) .mini-card)::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(90deg, transparent calc(50% - 7px), rgb(120 95 190 / .13) 50%, rgb(255 255 255 / .75) calc(50% + 1px), transparent calc(50% + 8px)), linear-gradient(transparent calc(50% - 7px), rgb(120 95 190 / .13) 50%, rgb(255 255 255 / .75) calc(50% + 1px), transparent calc(50% + 8px));
+}
+[data-theme=revolution] .big-card > * { position: relative; z-index: 1; }
+[data-theme=revolution] .reverse { box-shadow: inset 0 0 0 1px rgb(150 130 215 / .35); }
+[data-theme=revolution] .cell.done::before { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 0 0 1px rgb(130 90 210 / .35); border-radius: 50%; }
+[data-theme=revolution] .toast { box-shadow: 0 0 0 1px #c9bdf0, 0 .75rem 2rem -.75rem rgb(110 70 200 / .6); }
+[data-theme=revolution] .confetti i { border-radius: 50%; width: .8rem; height: .8rem; }
+@keyframes slide { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+/* --- Elegant: black marble, polished gold, and white where gold would be too much --- */
+[data-theme=elegant] {
+  --gold: linear-gradient(105deg, #8a5a14 0%, #e9c46b 16%, #fff3c4 27%, #d9a441 40%, #9c6a1c 54%, #f1d283 70%, #fff6d6 78%, #c08a2c 90%, #8a5a14 100%);
+  --scheme: dark;
+  --bg: #070708; --panel: rgb(10 10 11 / .78); --sheet: #0e0e10; --text: #f7f5f0; --text-dim: #bdb8ad; --line: rgb(231 194 110 / .38);
+  --accent: var(--gold); --accent-line: #e9c46b; --accent-hover: var(--gold); --accent-ink: #140d02; --code: #e9c46b; --focus: #ffe9a8;
+  --hover: rgb(233 196 107 / .14); --off: rgb(26 25 24 / .9); --off-line: rgb(231 194 110 / .3); --error: #ffb9a6; --danger: #d98b78; --veil: rgb(0 0 0 / .76);
+  --field: rgb(8 8 9 / .85); --field-line: #a67c33; --field-ink: #f7f5f0; --field-hint: #a39d91; --field-scheme: dark; --note: rgb(255 255 255 / .07);
+  --paper-0: linear-gradient(140deg, #242019, #0d0c0b 60%); --paper-1: var(--paper-0); --paper-2: var(--paper-0); --paper-3: var(--paper-0); --paper-4: var(--paper-0); --paper-5: var(--paper-0);
+  --paper-blank: linear-gradient(140deg, #1c1c1e, #0c0c0d 60%);
+  --card-ink: #f7f5f0; --board: var(--gold); --empty: #0a0a0b; --bonus: var(--gold); --bonus-ink: #140d02;
+  --stamp: var(--gold); --stamp-strength: 1; --stamp-ink: #f1d283; --win: #fff3c4; --did: var(--gold); --did-line: #e9c46b; --did-ink: #140d02;
+  --alert: #e9c46b; --alert-ink: #140d02;
+  --bit-0: var(--gold); --bit-1: #fff3c4; --bit-2: #c08a2c; --bit-3: #fff; --bit-4: var(--gold); --bit-5: #8a5a14;
+  --hat-1: #050506; --hat-2: #45434a; --hat-3: #0c0c0e; --hat-4: #1d1c20; --hat-5: #030303; --hat-hole: #000;
+  --band-1: #8a5a14; --band-2: #fff0bd; --band-3: #c8932f; --band-4: #f4d88c; --band-5: #8a5a14;
+  --rim-1: #101012; --rim-2: #55525a; --rim-3: #17171a; --rim-4: #333136; --rim-5: #0a0a0b;
+  --rimback-1: #050506; --rimback-2: #1a1a1d; --rimback-3: #0a0a0b; --rimback-4: #1a1a1d; --rimback-5: #050506;
+  --display: 'Marcellus', 'Times New Roman', serif; --display-weight: 400; --display-size: 1.08;
+  --swatch: linear-gradient(118deg, #0b0b0c 38%, #d9a441 39%, #0b0b0c 41%, #151416 66%, #a67c33 67%, #0b0b0c 68%); --swatch-line: #d9a441;
+}
+[data-theme=elegant] h1, [data-theme=elegant] .code { background: var(--gold) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: slide 16s ease-in-out infinite alternate; }
+[data-theme=elegant] .hat-rim { stroke: #e0b45a; stroke-width: 1.6; }
+[data-theme=elegant] :is(.btn.primary, .btn.ink):not(:disabled) { background-size: 200% 100%; animation: slide 9s ease-in-out infinite alternate; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
+[data-theme=elegant] .btn:not(.primary, .ink) { background-color: rgb(8 8 9 / .6); }
+[data-theme=elegant] :is(.panel, dialog) { box-shadow: 0 0 0 1px rgb(231 194 110 / .5); }
+[data-theme=elegant] :is(.btn, input, textarea, .panel, dialog, .players li, .write) { border-radius: .25rem; }
+[data-theme=elegant] :is(.players li, .write, .big-card, .mini-card:not(.card-back)) { box-shadow: inset 0 0 0 1px #c08a2c; }
+[data-theme=elegant] .big-card { border-radius: .5rem; box-shadow: inset 0 0 0 2px #d9a441, inset 0 0 0 5px #0d0c0b, inset 0 0 0 6px rgb(217 164 65 / .55), 0 1.25rem 2.5rem -1rem #000; }
+/* What friends wrote is golden; what the hat added is white. */
+[data-theme=elegant] :is(.cell, .big-card, .details).made :is(span, .big-text, h2) { color: #f5d98f; }
+[data-theme=elegant] .cell.done span { color: #140d02 !important; font-weight: 800; }
+[data-theme=elegant] .cell.done::before { inset: 0; border-radius: 0; }
+[data-theme=elegant] .cell { border-radius: 1px; }
+[data-theme=elegant] .cell.won { box-shadow: inset 0 0 0 2px #fff; }
+[data-theme=elegant] .board { gap: 2px; padding: 3px; border-radius: .25rem; }
+[data-theme=elegant] .card-back {
+  background: repeating-conic-gradient(from 45deg, rgb(90 55 8 / .32) 0 25%, transparent 0 50%) 50% / 18px 18px, var(--gold);
+  box-shadow: inset 0 0 0 2px #fff0bd, inset 0 0 0 7px #b9862f, inset 0 0 0 8px #6f470d;
+}
+[data-theme=elegant] .mini-card.card-back { color: #140d02; box-shadow: inset 0 0 0 1px #fff0bd, 0 0 0 1px #6f470d; background: var(--gold); }
+[data-theme=elegant] .flipper > .card-back { border-radius: .5rem; }
+[data-theme=elegant] .page:not(.home) { text-shadow: 0 0 .5rem rgb(0 0 0 / .8); }
+[data-theme=elegant] :is(h1, .code, .btn, .cell, .details) { text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { [data-theme] * { animation: none !important; } }

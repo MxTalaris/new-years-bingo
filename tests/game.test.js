@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as g from '../js/game.js';
 import { IDEAS } from '../js/ideas.js';
+import { TEXTS } from '../js/texts.js';
+import { rollLion } from '../js/prefs.js';
 import { encodeCard, decodeCard } from '../js/cards.js';
 
 function room(n) {
@@ -29,8 +31,10 @@ test('activities per player follow the player count, and can be lowered', () => 
 
 test('there are enough unique ideas', () => {
   assert.ok(IDEAS.length >= 60);
-  assert.equal(new Set(IDEAS.map((t) => t.toLowerCase())).size, IDEAS.length);
-  assert.ok(IDEAS.every((t) => t.length <= g.TEXT_MAX));
+  for (const lang of ['pt', 'en']) {
+    assert.equal(new Set(IDEAS.map((i) => i[lang].toLowerCase())).size, IDEAS.length);
+    IDEAS.forEach((i) => assert.ok(i[lang] && i[lang].length <= g.TEXT_MAX, JSON.stringify(i)));
+  }
 });
 
 for (const n of [1, 2, 5, 7, 23, 24]) {
@@ -49,6 +53,7 @@ for (const n of [1, 2, 5, 7, 23, 24]) {
       assert.equal(p.board.filter(Boolean).length, 24);
       assert.equal(new Set(p.board.map((c) => c.text)).size, 24);
       assert.ok(p.board.every((c) => c.text));
+      assert.ok(p.board.every((c) => (c.by && !c.surprise) || c.en));
       assert.deepEqual(p.board.filter((c) => c.color >= 0).map((c) => c.id).sort(), shared);
     }
   });
@@ -93,12 +98,44 @@ test('lines use the bonus space', () => {
 
 test('a backup link restores the whole card, and rejects rubbish', async () => {
   const card = {
-    id: 'abc', year: 2027, owner: 'Zoë 🎉',
-    cells: Array.from({ length: 24 }, (_, i) => ({ text: `Do ${i} ção`, comment: 'c', by: 'Ana', color: i % 6, surprise: i === 3, doneAt: i === 2 ? 1700000000000 : 0, note: i === 2 ? 'fun' : '' })),
+    id: 'abc', year: 2027, owner: 'Zoë 🎉', title: 'Virada na praia',
+    cells: Array.from({ length: 24 }, (_, i) => ({ text: `Do ${i} ção`, en: i === 3 ? 'Do three' : '', comment: 'c', by: 'Ana', color: i % 6, surprise: i === 3, doneAt: i === 2 ? 1700000000000 : 0, note: i === 2 ? 'fun' : '' })),
   };
   assert.deepEqual(await decodeCard(await encodeCard(card)), card);
   assert.deepEqual(await decodeCard(`look: https://x.io/#card=${await encodeCard(card)} bye`), card);
   assert.equal(await decodeCard('hello'), null);
   assert.equal(await decodeCard('zAAAA'), null);
   assert.equal(await decodeCard(''), null);
+});
+
+test('cards from the first version still open, and learn Portuguese', async () => {
+  const rows = Array.from({ length: 24 }, (_, i) => (i ? [`Do ${i}`, '', 'Ana', 0, 0, 0, ''] : ['Fly a kite', '', '', -1, 0, 5, 'hi']));
+  const old = `j${Buffer.from(JSON.stringify(['old', 2027, 'Ana', rows])).toString('base64url')}`;
+  const card = await decodeCard(old);
+  assert.equal(card.title, '');
+  assert.deepEqual([card.cells[0].text, card.cells[0].en, card.cells[0].note], ['Empinar uma pipa', 'Fly a kite', 'hi']);
+  assert.deepEqual([card.cells[1].text, card.cells[1].en], ['Do 1', '']);
+});
+
+test('every interface text exists in both languages, in the same form', () => {
+  for (const [name, { pt, en }] of Object.entries(TEXTS)) {
+    assert.ok(pt && en, name);
+    assert.equal(typeof pt, typeof en, name);
+    assert.equal(pt.length > 0, en.length > 0, name);
+  }
+});
+
+test('the lion gets likelier with every opening, until it is seen', () => {
+  const data = {};
+  const store = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; } };
+  assert.equal(rollLion(store, () => 0.049).roars, true); // 5%, but nobody looked
+  assert.equal(rollLion(store, () => 0.1).roars, false); // 10%
+  const third = rollLion(store, () => 0.149); // 15%
+  assert.equal(third.title('New Years Bingo'), 'New Years Bingo');
+  assert.equal(data['nyb.lion'], '20');
+  assert.equal(third.title('Bingo de Reveillon'), 'Bingo de Rei Leão');
+  assert.equal(data['nyb.lion'], '5');
+  assert.equal(rollLion(store, () => 0.05).title('Bingo de Reveillon'), 'Bingo de Reveillon');
+  data['nyb.lion'] = '100';
+  assert.equal(rollLion(store, () => 0.9999).roars, true);
 });

@@ -1,10 +1,11 @@
 {
-  "name": "New Years Bingo",
+  "name": "Bingo de Reveillon",
   "short_name": "Bingo",
+  "lang": "pt-BR",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0d3b36",
-  "theme_color": "#0d3b36",
+  "background_color": "#fbfbff",
+  "theme_color": "#fbfbff",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }

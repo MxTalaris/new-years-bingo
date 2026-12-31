@@ -5,6 +5,7 @@ export const MAX_PLAYERS = 24;
 export const TEXT_MAX = 80;
 export const COMMENT_MAX = 140;
 export const NAME_MAX = 20;
+export const TITLE_MAX = 40;
 export const COLORS = 6;
 
 const CODE_LETTERS = 'BCDFGHJKLMNPQRSTVWXZ'; // no vowels, so no accidental words
@@ -48,8 +49,8 @@ export function maxPer(playerCount) {
   return Math.max(1, Math.floor(CELLS / Math.max(1, playerCount)));
 }
 
-export function createRoom({ code, pid, name, year = bingoYear() }) {
-  const room = { code, year, phase: 'lobby', want: null, players: [], deck: [], drawn: [], total: 0, removed: [] };
+export function createRoom({ code, pid, name, title = '', year = bingoYear() }) {
+  const room = { code, year, title: clean(title, TITLE_MAX), phase: 'lobby', want: null, players: [], deck: [], drawn: [], total: 0, removed: [] };
   addPlayer(room, pid, name);
   return room;
 }
@@ -76,7 +77,7 @@ export function addPlayer(room, pid, rawName) {
   if (room.removed.includes(pid)) return { error: 'removed' };
   if (room.players.length >= MAX_PLAYERS) return { error: 'full' };
 
-  const base = clean(rawName, NAME_MAX) || 'Someone';
+  const base = clean(rawName, NAME_MAX) || '?';
   let name = base;
   for (let i = 2; room.players.some((p) => p.name.toLowerCase() === name.toLowerCase()); i++) name = `${base} ${i}`;
 
@@ -135,12 +136,17 @@ export function allReady(room) {
 
 const key = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
+// Ideas are { pt, en }. Cards made from them keep both, so each player reads them in their own language.
+const keysOf = (card) => [card.text, card.en].filter(Boolean).map(key);
+const fresh = (ideas, used) => shuffle(ideas.filter((idea) => !used.has(key(idea.pt)) && !used.has(key(idea.en))));
+const fromIdea = ({ pt, en }) => ({ text: pt, en, comment: '' });
+
 export function startCeremony(room, ideas) {
   if (!allReady(room)) return false;
   const written = new Set(room.players.flatMap((p) => p.cards.filter((c) => !c.surprise).map((c) => key(c.text))));
-  const surprises = shuffle(ideas.filter((t) => !written.has(key(t))));
+  const surprises = fresh(ideas, written);
   const deck = room.players.flatMap((p) => p.cards.map((c) => (c.surprise
-    ? { text: surprises.pop(), comment: '', by: p.name, surprise: true, color: p.color }
+    ? { ...fromIdea(surprises.pop()), by: p.name, surprise: true, color: p.color }
     : { text: c.text, comment: c.comment, by: p.name, surprise: false, color: p.color })));
   room.deck = shuffle(deck).map((card, i) => ({ id: i + 1, ...card }));
   room.total = room.deck.length;
@@ -169,10 +175,10 @@ export function advance(room, ideas) {
 }
 
 export function fillBoard(room, board, ideas) {
-  const used = new Set(room.drawn.map((c) => key(c.text)));
-  const pool = shuffle(ideas.filter((t) => !used.has(key(t))));
+  const used = new Set(room.drawn.flatMap(keysOf));
+  const pool = fresh(ideas, used);
   board.forEach((slot, i) => {
-    if (!slot) board[i] = { id: `x${i}`, text: pool.pop(), comment: '', by: '', surprise: false, color: -1 };
+    if (!slot) board[i] = { id: `x${i}`, ...fromIdea(pool.pop()), by: '', surprise: false, color: -1 };
   });
 }
 
@@ -187,6 +193,7 @@ export function viewFor(room, pid) {
   return {
     code: room.code,
     year: room.year,
+    title: room.title ?? '',
     phase: room.phase,
     host: room.players[0].name,
     me: { name: me.name, quota: me.quota, ready: me.cards !== null, boardId: me.boardId },

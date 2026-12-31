@@ -1,4 +1,4 @@
-# New Years Bingo
+# Bingo de Reveillon (New Years Bingo)
 
 Get your friends together, write down things to do next year, draw them from a hat one by one, and tick them off all year.
 
@@ -6,11 +6,22 @@ Get your friends together, write down things to do next year, draw them from a h
 
 ## How it works
 
-1. One person hosts. Everyone else joins on the same Wi-Fi, by QR code, by link, or with the four-letter code.
+1. One person hosts, and can give the bingo a name. Everyone else joins on the same Wi-Fi, by QR code, by link, or with the four-letter code.
 2. The 24 spaces are shared out between the players. What is left over (or what the host decides) becomes placeholder activities.
 3. Everyone writes their activities, or taps "Surprise me!".
 4. The host draws the activities from the hat. Each one lands in a different place on everybody's scorecard.
 5. The empty spaces are filled in, and the scorecard is saved on each phone.
+
+## Languages and themes
+
+Everyone picks their own, with the half-filled circle at the top of the screen: Brazilian Portuguese (default) or English, and one of three themes: Revolution (default), Elegant or Prototype. Friends in the same room can use different ones.
+
+To change the texts, edit these files. Each line has both languages side by side:
+
+- [`js/ideas.js`](js/ideas.js): the placeholder activities
+- [`js/texts.js`](js/texts.js): everything else on screen
+
+`npm test` checks that nothing is missing, repeated or too long.
 
 ## No server, no cost
 
@@ -38,6 +49,8 @@ To play several players on one computer, open `http://localhost:8080`, `http://a
 | `js/room.js` | A room, seen from the host or from a player |
 | `js/cards.js` | Saved scorecards and backup links |
 | `js/app.js`, `js/ceremony.js`, `js/board.js` | The screens |
-| `js/ideas.js` | Placeholder activities: edit freely |
+| `js/ideas.js`, `js/texts.js` | Placeholder activities and interface texts, in both languages |
+| `js/prefs.js` | Language, theme, and a small surprise |
+| `themes.css`, `js/background.js`, `js/reveal.js` | Each theme's colours, background, and way of revealing a card |
 
-`vendor/` holds PeerJS and qrcode-generator (MIT), and the fonts Bowlby One and Sofia Sans Condensed (OFL).
+`vendor/` holds PeerJS and qrcode-generator (MIT), and the fonts Bowlby One, Marcellus, Sofia Sans Condensed and Unbounded (OFL).

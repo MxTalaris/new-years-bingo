@@ -33,11 +33,11 @@ export function resumeRoom(session, on) {
 export class HostRoom {
   isHost = true;
 
-  constructor(on, { name, room }) {
+  constructor(on, { name, title, room }) {
     this.on = on;
     this.pid = room ? room.players[0].pid : deviceId();
     this.fresh = !room;
-    this.room = room ?? game.createRoom({ code: game.newCode(), pid: this.pid, name });
+    this.room = room ?? game.createRoom({ code: game.newCode(), pid: this.pid, name, title });
     this.room.players.forEach((p) => { p.online = p.pid === this.pid; });
     this.open();
     this.stopBeacon = announce(() => ({ code: this.room.code, host: this.room.players[0].name }));

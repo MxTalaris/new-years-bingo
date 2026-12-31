@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" data-theme="revolution">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>New Years Bingo</title>
-  <meta name="description" content="Write next year's plans with your friends, draw them from a hat, and tick them off all year.">
-  <meta name="theme-color" content="#0d3b36">
-  <meta property="og:title" content="New Years Bingo">
-  <meta property="og:description" content="Write next year's plans with your friends, draw them from a hat, and tick them off all year.">
+  <title>Bingo de Reveillon</title>
+  <meta name="description" content="Escreva com seus amigos os planos para o ano novo, sorteie do chapéu e vá marcando o ano todo.">
+  <meta name="theme-color" content="#fbfbff">
+  <meta property="og:title" content="Bingo de Reveillon">
+  <meta property="og:description" content="Escreva com seus amigos os planos para o ano novo, sorteie do chapéu e vá marcando o ano todo.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="vendor/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+  <script>
+    // Before anything is painted, so the page never flashes in the wrong theme.
+    (function (root, saved) {
+      if (/^(revolution|elegant|prototype)$/.test(saved.getItem('nyb.theme'))) root.dataset.theme = saved.getItem('nyb.theme');
+      if (saved.getItem('nyb.lang') === 'en') root.lang = 'en';
+    })(document.documentElement, localStorage);
+  </script>
   <script src="vendor/peerjs.min.js" defer></script>
   <script src="vendor/qrcode.js" defer></script>
   <script src="js/app.js" type="module"></script>
@@ -20,6 +28,12 @@
 <body>
   <div id="banner" role="status" hidden></div>
   <main id="app"></main>
-  <noscript>New Years Bingo needs JavaScript to run.</noscript>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="hat-body" x2="1" y2=".15"><stop offset="0" style="stop-color:var(--hat-1)"/><stop offset=".25" style="stop-color:var(--hat-2)"/><stop offset=".5" style="stop-color:var(--hat-3)"/><stop offset=".75" style="stop-color:var(--hat-4)"/><stop offset="1" style="stop-color:var(--hat-5)"/></linearGradient>
+    <linearGradient id="hat-band" x2="1" y2="0"><stop offset="0" style="stop-color:var(--band-1)"/><stop offset=".25" style="stop-color:var(--band-2)"/><stop offset=".5" style="stop-color:var(--band-3)"/><stop offset=".75" style="stop-color:var(--band-4)"/><stop offset="1" style="stop-color:var(--band-5)"/></linearGradient>
+    <linearGradient id="hat-rim" x2="1" y2="0"><stop offset="0" style="stop-color:var(--rim-1)"/><stop offset=".25" style="stop-color:var(--rim-2)"/><stop offset=".5" style="stop-color:var(--rim-3)"/><stop offset=".75" style="stop-color:var(--rim-4)"/><stop offset="1" style="stop-color:var(--rim-5)"/></linearGradient>
+    <linearGradient id="hat-rim-back" x2="1" y2="0"><stop offset="0" style="stop-color:var(--rimback-1)"/><stop offset=".25" style="stop-color:var(--rimback-2)"/><stop offset=".5" style="stop-color:var(--rimback-3)"/><stop offset=".75" style="stop-color:var(--rimback-4)"/><stop offset="1" style="stop-color:var(--rimback-5)"/></linearGradient>
+  </defs></svg>
+  <noscript>O Bingo de Reveillon precisa de JavaScript para funcionar.</noscript>
 </body>
 </html>
