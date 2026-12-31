@@ -45,7 +45,7 @@ export const TEXTS = {
   yourName: { pt: 'Seu nome', en: 'Your name' },
   nameHint: { pt: 'Como seus amigos te chamam', en: 'What your friends call you' },
   bingoName: { pt: 'Nome do bingo (opcional)', en: 'Bingo name (optional)' },
-  bingoNameHint: { pt: 'Ex.: Virada na casa da Ana', en: 'E.g. New Year’s at Ana’s' },
+  bingoNameHint: { pt: 'Ex.: Virada na casa de Kevin', en: 'E.g. New Year’s at Kevin’s' },
   hostIntro: {
     pt: 'Você também joga. Seu celular mantém a sala no ar, então deixe esta página aberta até todo mundo receber a cartela.',
     en: 'You play too. Your phone runs the room, so keep this page open until everyone has their scorecard.',

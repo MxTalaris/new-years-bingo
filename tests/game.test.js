@@ -30,7 +30,7 @@ test('activities per player follow the player count, and can be lowered', () => 
 });
 
 test('there are enough unique ideas', () => {
-  assert.ok(IDEAS.length >= 60);
+  assert.ok(IDEAS.length >= g.CELLS);
   for (const lang of ['pt', 'en']) {
     assert.equal(new Set(IDEAS.map((i) => i[lang].toLowerCase())).size, IDEAS.length);
     IDEAS.forEach((i) => assert.ok(i[lang] && i[lang].length <= g.TEXT_MAX, JSON.stringify(i)));
@@ -58,6 +58,22 @@ for (const n of [1, 2, 5, 7, 23, 24]) {
     }
   });
 }
+
+test('24 ideas are always enough, even when players write or ask for the same ones', () => {
+  const few = IDEAS.slice(0, g.CELLS);
+  for (let written = 0; written <= g.CELLS; written++) {
+    for (const per of [1, 12, 24]) {
+      const r = room(1);
+      g.setPer(r, per);
+      g.startWriting(r);
+      const cards = Array.from({ length: per }, (_, i) => (i < written ? { text: few[i][i % 2 ? 'pt' : 'en'] } : { surprise: true }));
+      assert.ok(g.submitCards(r, 'p0', cards));
+      g.startCeremony(r, few);
+      while (r.phase === 'ceremony') g.advance(r, few);
+      assert.equal(new Set(r.players[0].board.map((c) => c.text)).size, g.CELLS);
+    }
+  }
+});
 
 test('latecomers only get what still fits, and catch up mid-ceremony', () => {
   const r = room(5);
@@ -109,11 +125,11 @@ test('a backup link restores the whole card, and rejects rubbish', async () => {
 });
 
 test('cards from the first version still open, and learn Portuguese', async () => {
-  const rows = Array.from({ length: 24 }, (_, i) => (i ? [`Do ${i}`, '', 'Ana', 0, 0, 0, ''] : ['Fly a kite', '', '', -1, 0, 5, 'hi']));
+  const rows = Array.from({ length: 24 }, (_, i) => (i ? [`Do ${i}`, '', 'Ana', 0, 0, 0, ''] : [IDEAS[0].en, '', '', -1, 0, 5, 'hi']));
   const old = `j${Buffer.from(JSON.stringify(['old', 2027, 'Ana', rows])).toString('base64url')}`;
   const card = await decodeCard(old);
   assert.equal(card.title, '');
-  assert.deepEqual([card.cells[0].text, card.cells[0].en, card.cells[0].note], ['Empinar uma pipa', 'Fly a kite', 'hi']);
+  assert.deepEqual([card.cells[0].text, card.cells[0].en, card.cells[0].note], [IDEAS[0].pt, IDEAS[0].en, 'hi']);
   assert.deepEqual([card.cells[1].text, card.cells[1].en], ['Do 1', '']);
 });
 
